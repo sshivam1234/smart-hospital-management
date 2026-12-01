@@ -61,6 +61,30 @@ The application is deployed on AWS using a custom VPC, public and private subnet
 
 The project uses a multi-tier architecture deployed in the AWS Mumbai Region (ap-south-1).
 
+
+```mermaid
+flowchart TB
+    U[Internet Users] --> ALB[Application Load Balancer]
+
+    subgraph VPC["Enterprise VPC"]
+        ALB --> EC2A[Application EC2 1]
+        ALB --> EC2B[Application EC2 2]
+        EC2A --> RDS[(RDS MySQL)]
+        EC2B --> RDS
+        EC2A --> EFS[(Amazon EFS)]
+        EC2B --> EFS
+        NAT[NAT Gateway]
+    end
+
+    EC2A --> S3[(Amazon S3)]
+    EC2B --> S3
+    EC2A --> CW[CloudWatch]
+    EC2B --> CW
+    CW --> SNS[Amazon SNS]
+    CT[CloudTrail]
+
+
+
 ### Architecture Flow
 
 1. Users access the application through the internet.
