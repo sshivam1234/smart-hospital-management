@@ -65,7 +65,7 @@ The project uses a multi-tier architecture deployed in the AWS Mumbai Region (ap
 ![AWS Multi-Tier Architecture](screenshots/aws-architecture.png)
 
 
-![CareBridge AWS Architecture](screenshots/aws-architecture.png)
+![CareBridge AWS Architecture](screenshots/01-aws-architecture.png)
 
 
 
