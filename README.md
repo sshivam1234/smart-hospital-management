@@ -61,7 +61,6 @@ The application is deployed on AWS using a custom VPC, public and private subnet
 
 The project uses a multi-tier architecture deployed in the AWS Mumbai Region (ap-south-1).
 
-
 ```mermaid
 flowchart TB
     U[Internet Users] --> ALB[Application Load Balancer]
@@ -82,6 +81,7 @@ flowchart TB
     EC2B --> CW
     CW --> SNS[Amazon SNS]
     CT[CloudTrail]
+
 
 
 
