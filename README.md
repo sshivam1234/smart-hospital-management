@@ -61,44 +61,34 @@ The application is deployed on AWS using a custom VPC, public and private subnet
 
 The project uses a multi-tier architecture deployed in the AWS Mumbai Region (ap-south-1).
 
+
+## AWS Architecture
+
 ```mermaid
-flowchart TB
-    U["Internet Users"] --> ALB["Application Load Balancer"]
+flowchart TD
+    A["Internet Users"] --> B["Application Load Balancer"]
 
-    subgraph VPC["Enterprise VPC"]
-        subgraph PUBLIC["Public Subnets"]
-            ALB
-            B["Bastion Host"]
-            NAT["NAT Gateway"]
-        end
+    B --> C["Private EC2 - AZ 1"]
+    B --> D["Private EC2 - AZ 2"]
 
-        subgraph PRIVATE["Private Application Subnets"]
-            EC2A["Application EC2 1"]
-            EC2B["Application EC2 2"]
-        end
+    C --> E[("Amazon RDS MySQL")]
+    D --> E
 
-        subgraph DATABASE["Private Database Subnets"]
-            RDS[("Amazon RDS MySQL")]
-        end
+    C --> F[("Amazon EFS")]
+    D --> F
 
-        EFS[("Amazon EFS")]
-    end
+    C --> G[("Amazon S3")]
+    D --> G
 
-    ALB --> EC2A
-    ALB --> EC2B
-    EC2A --> RDS
-    EC2B --> RDS
-    EC2A --> EFS
-    EC2B --> EFS
+    C --> H["CloudWatch"]
+    D --> H
 
-    EC2A --> S3[("Amazon S3")]
-    EC2B --> S3
-    EC2A --> CW["CloudWatch"]
-    EC2B --> CW
-    CW --> SNS["Amazon SNS"]
-    CT["AWS CloudTrail"]
-</mermaid>
-```
+    H --> I["Amazon SNS - Email Alerts"]
+
+    J["AWS CloudTrail"]
+    K["Bastion Host"]
+    L["NAT Gateway"]
+
 
 
 
