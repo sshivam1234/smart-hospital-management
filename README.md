@@ -63,36 +63,6 @@ The project uses a multi-tier architecture deployed in the AWS Mumbai Region (ap
 
 ![AWS Multi-Tier Architecture](screenshots/aws-architecture.png)
 
-## AWS Architecture
-
-```mermaid
-flowchart TD
-    A["Internet Users"] --> B["Application Load Balancer"]
-
-    B --> C["Private EC2 - AZ 1"]
-    B --> D["Private EC2 - AZ 2"]
-
-    C --> E[("Amazon RDS MySQL")]
-    D --> E
-
-    C --> F[("Amazon EFS")]
-    D --> F
-
-    C --> G[("Amazon S3")]
-    D --> G
-
-    C --> H["CloudWatch"]
-    D --> H
-
-    H --> I["Amazon SNS - Email Alerts"]
-
-    J["AWS CloudTrail"]
-    K["Bastion Host"]
-    L["NAT Gateway"]
-
-
-
-
 
 ### Architecture Flow
 
