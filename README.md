@@ -63,24 +63,42 @@ The project uses a multi-tier architecture deployed in the AWS Mumbai Region (ap
 
 ```mermaid
 flowchart TB
-    U[Internet Users] --> ALB[Application Load Balancer]
+    U["Internet Users"] --> ALB["Application Load Balancer"]
 
     subgraph VPC["Enterprise VPC"]
-        ALB --> EC2A[Application EC2 1]
-        ALB --> EC2B[Application EC2 2]
-        EC2A --> RDS[(RDS MySQL)]
-        EC2B --> RDS
-        EC2A --> EFS[(Amazon EFS)]
-        EC2B --> EFS
-        NAT[NAT Gateway]
+        subgraph PUBLIC["Public Subnets"]
+            ALB
+            B["Bastion Host"]
+            NAT["NAT Gateway"]
+        end
+
+        subgraph PRIVATE["Private Application Subnets"]
+            EC2A["Application EC2 1"]
+            EC2B["Application EC2 2"]
+        end
+
+        subgraph DATABASE["Private Database Subnets"]
+            RDS[("Amazon RDS MySQL")]
+        end
+
+        EFS[("Amazon EFS")]
     end
 
-    EC2A --> S3[(Amazon S3)]
+    ALB --> EC2A
+    ALB --> EC2B
+    EC2A --> RDS
+    EC2B --> RDS
+    EC2A --> EFS
+    EC2B --> EFS
+
+    EC2A --> S3[("Amazon S3")]
     EC2B --> S3
-    EC2A --> CW[CloudWatch]
+    EC2A --> CW["CloudWatch"]
     EC2B --> CW
-    CW --> SNS[Amazon SNS]
-    CT[CloudTrail]
+    CW --> SNS["Amazon SNS"]
+    CT["AWS CloudTrail"]
+</mermaid>
+```
 
 
 
