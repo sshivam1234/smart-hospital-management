@@ -61,7 +61,12 @@ The application is deployed on AWS using a custom VPC, public and private subnet
 
 The project uses a multi-tier architecture deployed in the AWS Mumbai Region (ap-south-1).
 
+
 ![AWS Multi-Tier Architecture](screenshots/aws-architecture.png)
+
+
+![CareBridge AWS Architecture](screenshots/aws-architecture.png)
+
 
 
 ### Architecture Flow
